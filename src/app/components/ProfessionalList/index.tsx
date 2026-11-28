@@ -1,4 +1,3 @@
-
 "use client";
 
 import ProfessionalCard from "../ProfessionalCard";
@@ -19,8 +18,7 @@ const ListContainer = styled.section`
 const ListTitle = styled.h1`
   margin: 0;
 
-  color: ${({ theme }) =>
-    theme.colors.semantic.text.heading};
+  color: ${({ theme }) => theme.colors.semantic.text.heading};
 
   font-size: 24px;
   font-weight: 700;
@@ -29,10 +27,34 @@ const ListTitle = styled.h1`
 const ResultsCount = styled.p`
   margin: 0;
 
-  color: ${({ theme }) =>
-    theme.colors.semantic.text.body};
+  color: ${({ theme }) => theme.colors.semantic.text.body};
 
   font-size: 14px;
+`;
+
+const EmptyState = styled.div`
+  width: 100%;
+  padding: ${({ theme }) => theme.spacing["2xl"]};
+  text-align: center;
+  background-color: ${({ theme }) => theme.colors.semantic.background.subtle};
+  border-radius: ${({ theme }) => theme.borderRadius.lg};
+`;
+
+const EmptyTitle = styled.h2`
+  margin: 0 0 ${({ theme }) => theme.spacing.sm};
+
+  color: ${({ theme }) => theme.colors.semantic.text.heading};
+
+  font-size: 20px;
+`;
+
+const EmptyDescription = styled.p`
+  margin: 0;
+
+  color: ${({ theme }) => theme.colors.semantic.text.body};
+
+  font-size: 16px;
+  line-height: 1.5;
 `;
 
 export default function ProfessionalList({
@@ -41,30 +63,44 @@ export default function ProfessionalList({
   return (
     <ListContainer aria-labelledby="results-title">
       <div>
-        <ListTitle id="results-title">
-          Profissionais disponíveis
-        </ListTitle>
+        <ListTitle id="results-title">Profissionais disponíveis</ListTitle>
 
-        <ResultsCount>
-          {professionals.length} profissionais encontrados
+        <ResultsCount aria-live="polite">
+          {professionals.length}{" "}
+          {professionals.length === 1
+            ? "profissional encontrado"
+            : "profissionais encontrados"}
         </ResultsCount>
       </div>
 
-      {professionals.map((professional) => (
-        <ProfessionalCard
-          key={professional.id}
-          name={professional.name}
-          specialty={professional.specialty}
-          registration={professional.registration}
-          initials={professional.initials}
-          inclusions={professional.inclusions}
-          services={professional.services}
-          description={professional.description}
-          onSchedule={() =>
-            alert(`Você selecionou: ${professional.name}`)
-          }
-        />
-      ))}
+      {professionals.length > 0 ? (
+  professionals.map((professional) => (
+    <ProfessionalCard
+      key={professional.id}
+      name={professional.name}
+      specialty={professional.specialty}
+      registration={professional.registration}
+      initials={professional.initials}
+      inclusions={professional.inclusions}
+      services={professional.services}
+      description={professional.description}
+      onSchedule={() =>
+        alert(`Você selecionou: ${professional.name}`)
+      }
+    />
+  ))
+) : (
+  <EmptyState role="status">
+    <EmptyTitle>
+      Nenhum profissional encontrado
+    </EmptyTitle>
+
+    <EmptyDescription>
+      Não encontramos profissionais com os filtros selecionados.
+      Experimente alterar sua busca ou limpar os filtros.
+    </EmptyDescription>
+  </EmptyState>
+)}
     </ListContainer>
   );
 }
