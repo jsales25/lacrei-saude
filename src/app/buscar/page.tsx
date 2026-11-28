@@ -1,6 +1,5 @@
 "use client";
 
-import Header from "../components/Header";
 import Footer from "../components/Footer";
 import SearchPageContent from "../components/SearchPageContent";
 import styled from "styled-components";
@@ -21,12 +20,9 @@ const Main = styled.main`
 export default function SearchPage() {
   return (
     <>
-      <Header />
-
       <Main>
         <SearchPageContent />
       </Main>
-
       <Footer />
     </>
   );
