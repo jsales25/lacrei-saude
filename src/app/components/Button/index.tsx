@@ -4,8 +4,7 @@
 import styled from "styled-components";
 import type { ButtonHTMLAttributes } from "react";
 
-interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {}
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement>;
 
 const StyledButton = styled.button`
   background-color: ${({ theme }) =>
