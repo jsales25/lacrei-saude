@@ -4,10 +4,17 @@ Aplicação web desenvolvida como parte do desafio técnico voluntário da **Lac
 
 O projeto apresenta uma interface institucional e uma experiência de busca de profissionais de saúde, utilizando o Marsha Design System como referência visual.
 
+## 🔗 Links do projeto
+
+- **Aplicação publicada:** https://lacrei-saude-tawny.vercel.app/
+- **Repositório GitHub:** https://github.com/jsales25/lacrei-saude
+
 ## ✨ Funcionalidades
 
 - **Página inicial:** apresentação da plataforma e acesso à busca de profissionais.
 - **Busca de profissionais:** interface de pesquisa, filtros e listagem de profissionais.
+- **Carregamento assíncrono:** serviço mockado para simular a consulta e o carregamento de profissionais.
+- **Tratamento de erros:** mensagens amigáveis e opção de tentar novamente em caso de falha no carregamento.
 - **Quem Somos:** página institucional com informações sobre a proposta da Lacrei Saúde.
 - **Navegação responsiva:** cabeçalhos e rodapés adaptados para diferentes tamanhos de tela.
 - **Componentes reutilizáveis:** elementos de interface desenvolvidos para manter consistência visual.
@@ -59,7 +66,23 @@ A utilização de Next.js com App Router organiza as páginas e permite aproveit
 
 O TypeScript contribui para a segurança de tipos, enquanto Styled Components permite encapsular estilos e consumir os tokens do tema.
 
-Vitest e React Testing Library foram utilizados para validar os componentes e seus comportamentos.
+Vitest e React Testing Library foram utilizados para validar os componentes e seus comportamentos, incluindo os estados de carregamento, tratamento de erros e recuperação após falhas.
+
+### Mock de dados
+
+A página de busca utiliza dados fictícios de profissionais armazenados localmente em um arquivo JSON (`src/app/data/professionals.json`), disponibilizados por meio de um serviço assíncrono (`src/app/services/professionals.ts`).
+
+A implementação simula o comportamento de uma consulta a uma API, sem depender de um backend ou serviço externo.
+
+O fluxo contempla:
+
+- Carregamento assíncrono dos profissionais.
+- Indicador visual durante o carregamento.
+- Tratamento de erros com mensagem amigável.
+- Opção de tentar novamente após uma falha.
+- Aplicação dos filtros sobre os dados carregados.
+
+Essa abordagem permite demonstrar o comportamento da interface em cenários de sucesso e falha, mantendo os dados desacoplados dos componentes visuais.
 
 ## 📁 Estrutura do projeto
 
@@ -77,8 +100,13 @@ lacrei-saude/
 │       │   ├── ProfessionalCard/
 │       │   ├── ProfessionalList/
 │       │   ├── SearchFilters/
-│       │   └── SearchHeader/
+│       │   ├── SearchHeader/
+│       │   └── SearchPageContent/
 │       ├── data/
+│       │   ├── professionals.json
+│       │   └── professionals.ts
+│       ├── services/
+│       │   └── professionals.ts
 │       ├── quem-somos/
 │       ├── buscar/
 │       ├── styles/
@@ -122,7 +150,7 @@ npm install
 npm run dev
 ```
 
-Acesse [http://localhost:3000](http://localhost:3000) no navegador.
+Acesse http://localhost:3000 no navegador.
 
 ## 🧪 Testes automatizados
 
@@ -146,7 +174,13 @@ Para gerar o relatório de cobertura:
 npm run test:coverage
 ```
 
-Durante a validação do projeto, foram aprovados **19 testes automatizados distribuídos em 5 arquivos de teste**.
+A suíte de testes contempla **21 testes automatizados distribuídos em 6 arquivos de teste**, cobrindo:
+
+- Componentes Button, Header e Footer.
+- Filtros e listagem de profissionais.
+- Carregamento dos dados.
+- Aplicação dos filtros.
+- Tratamento de erros e recuperação após falhas.
 
 ## 🔍 Qualidade e validação
 
@@ -160,6 +194,12 @@ Verifique os tipos TypeScript:
 
 ```bash
 npx tsc --noEmit
+```
+
+Verifique a integridade das alterações:
+
+```bash
+git diff --check
 ```
 
 ## 📦 Build de produção
@@ -180,7 +220,9 @@ O build de produção foi validado com sucesso, incluindo compilação, verifica
 
 ## 🌐 Deploy — Vercel
 
-A aplicação será publicada na [Vercel](https://lacrei-saude-tawny.vercel.app), com integração ao repositório GitHub.
+A aplicação está publicada na [Vercel](https://lacrei-saude-tawny.vercel.app/), com integração ao repositório GitHub.
+
+**Aplicação publicada:** https://lacrei-saude-tawny.vercel.app/
 
 ### Configuração inicial
 
@@ -198,8 +240,6 @@ A Vercel identifica o Next.js e executa o processo de build e publicação.
 - **Production:** atualizações enviadas à branch `main` podem gerar automaticamente uma nova versão de produção.
 - **Preview:** alterações enviadas a outras branches podem gerar URLs de preview para validação antes da publicação.
 - **Production URL:** endereço público utilizado para acessar a aplicação publicada.
-
-**Aplicação publicada:** adicionar a URL gerada pela Vercel após a conclusão do deploy.
 
 ## ↩️ Estratégia de rollback
 
@@ -252,4 +292,6 @@ A interface foi desenvolvida tendo como referência o **Marsha Design System**, 
 
 ---
 
-Desenvolvido com dedicação para o desafio técnico da Lacrei Saúde. 💚
+<div align="center">
+  Desenvolvido com dedicação para o desafio técnico da Lacrei Saúde. 💚
+</div>
