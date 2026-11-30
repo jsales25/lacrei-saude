@@ -5,7 +5,7 @@ import styled from "styled-components";
 
 const HeaderContainer = styled.header`
   width: 100%;
-  background: linear-gradient(180deg, #f5fffb 0%, #fdfffe 100%);
+  background: ${({ theme }) => theme.colors.gradients.subtle};
 `;
 
 const HeaderContent = styled.div`
@@ -34,7 +34,6 @@ const Logo = styled.a`
   text-decoration: none;
 `;
 
-
 const LogoWrapper = styled.div`
   display: flex;
   align-items: center;
@@ -45,22 +44,6 @@ const LogoWrapper = styled.div`
   @media (min-width: 768px) {
     gap: ${({ theme }) => theme.spacing.sm};
   }
-`;
-
-
-const LogoInitials = styled.span`
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: ${({ theme }) => theme.borderRadius.md};
-  background-color: #80cab1;
-  color: #131313;
-
-  font-size: 14px;
-  font-weight: 800;
 `;
 
 const HeaderActions = styled.div`
@@ -95,7 +78,8 @@ const HelpButton = styled.button`
 
     border: 1px solid ${({ theme }) => theme.colors.semantic.background.accent};
 
-    background-color: #ffffff;
+    background-color: ${({ theme }) =>
+      theme.colors.semantic.background.default};
   }
 `;
 
@@ -138,8 +122,8 @@ const ProfileAvatar = styled.span`
   justify-content: center;
 
   border-radius: 50%;
-  background-color: #80cab1;
-  color: #131313;
+  background-color: ${({ theme }) => theme.colors.primitive.emerald[30]};
+  color: ${({ theme }) => theme.colors.semantic.text.heading};
 
   font-size: 14px;
   font-weight: 700;
@@ -162,7 +146,7 @@ const ProfileMenuButton = styled.button`
 
   border: none;
   background: transparent;
-  color: #131313;
+  color: ${({ theme }) => theme.colors.semantic.text.heading};
   cursor: pointer;
 
   @media (min-width: 768px) {
@@ -179,14 +163,14 @@ const ProfileArrowIcon = styled.img`
 
 const ProfileMenu = styled.div`
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + ${({ theme }) => theme.spacing.sm});
   right: 0;
   z-index: 10;
 
   min-width: 140px;
   padding: ${({ theme }) => theme.spacing.xs};
 
-  background-color: #ffffff;
+  background-color: ${({ theme }) => theme.colors.semantic.background.default};
   border: 1px solid ${({ theme }) => theme.colors.semantic.border.divider};
   border-radius: ${({ theme }) => theme.borderRadius.md};
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
@@ -203,7 +187,7 @@ const ProfileMenuItem = styled.button`
   border: none;
   border-radius: ${({ theme }) => theme.borderRadius.sm};
   background: transparent;
-  color: #131313;
+  color: ${({ theme }) => theme.colors.semantic.text.heading};
   font-size: 14px;
   text-align: left;
   cursor: pointer;
@@ -252,8 +236,6 @@ export default function SearchHeader() {
     <HeaderContainer>
       <HeaderContent>
         <LogoWrapper>
-          <LogoInitials aria-hidden="true">LS</LogoInitials>
-
           <Logo href="/" aria-label="Lacrei Saúde - Página inicial">
             Lacrei Saúde
           </Logo>

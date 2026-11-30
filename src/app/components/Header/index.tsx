@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import styled from "styled-components";
 
 const HeaderContainer = styled.header`
   width: 100%;
-  background-color: ${({ theme }) => theme.colors.semantic.background.default};
+  background: ${({ theme }) => theme.colors.gradients.subtle};
 `;
 
 const HeaderContent = styled.div`

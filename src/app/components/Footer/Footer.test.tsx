@@ -26,25 +26,38 @@ describe("Footer", () => {
 
     const logo = screen.getByRole("link", {
       name: "Lacrei Saúde - Página inicial",
+      hidden: true,
     });
 
+    expect(logo).toBeInTheDocument();
+    expect(logo).toHaveAccessibleName("Lacrei Saúde - Página inicial");
     expect(logo).toHaveAttribute("href", "/");
   });
 
   it("deve renderizar os links institucionais", () => {
     renderFooter();
 
-    const navigation = screen.getByRole("navigation", {
-      name: "Links institucionais",
+    const lacreiNavigation = screen.getByRole("navigation", {
+      name: "Lacrei Saúde",
+    });
+    const healthNavigation = screen.getByRole("navigation", {
+      name: "Saúde",
+    });
+    const securityNavigation = screen.getByRole("navigation", {
+      name: "Segurança e Privacidade",
     });
 
     expect(
-      within(navigation).getByRole("link", { name: "Quem somos" })
-    ).toHaveAttribute("href", "#quem-somos");
+      within(lacreiNavigation).getByRole("link", { name: "Quem Somos" })
+    ).toHaveAttribute("href", "/quem-somos");
 
     expect(
-      within(navigation).getByRole("link", { name: "Ajuda" })
-    ).toHaveAttribute("href", "#ajuda");
+      within(healthNavigation).getByRole("link", {
+        name: "Buscar atendimento",
+      })
+    ).toHaveAttribute("href", "/buscar");
+
+    expect(securityNavigation).toBeInTheDocument();
   });
 
   it("deve renderizar os links das redes sociais", () => {

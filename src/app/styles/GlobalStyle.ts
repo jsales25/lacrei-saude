@@ -13,8 +13,8 @@ export const GlobalStyle = createGlobalStyle`
     min-height: 100%;
     margin: 0;
     font-family: ${({ theme }) => theme.typography.fontFamily};
-    background-color: ${({ theme }) => theme.colors.background};
-    color: ${({ theme }) => theme.colors.text};
+    background-color: ${({ theme }) => theme.colors.semantic.background.default};
+    color: ${({ theme }) => theme.colors.semantic.text.body};
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }

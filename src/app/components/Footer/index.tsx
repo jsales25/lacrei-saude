@@ -99,8 +99,9 @@ const FooterLink = styled(Link)`
 
   color: ${({ theme }) => theme.colors.semantic.text.body};
 
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: ${({ theme }) => theme.typography.text.sm.fontSize};
+  font-weight: ${({ theme }) => theme.typography.text.sm.fontWeight};
+  line-height: ${({ theme }) => theme.typography.text.sm.lineHeight};
   text-decoration: none;
 
   &:hover {
@@ -114,7 +115,7 @@ const FooterLink = styled(Link)`
   }
 `;
 
-const SocialLinks = styled.div`
+const SocialLinks = styled.nav`
   display: flex;
   align-items: center;
   flex-wrap: wrap;

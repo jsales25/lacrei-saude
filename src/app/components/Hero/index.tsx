@@ -23,7 +23,7 @@ const HeroSection = styled.section`
 
   @media (min-width: 768px) {
     min-height: 450px;
-    padding: 64px 24px;
+    padding: 64px ${({ theme }) => theme.spacing.lg};
 
     align-items: center;
 
@@ -71,12 +71,20 @@ const HeroTitle = styled.h1`
   color: ${({ theme }) =>
     theme.colors.semantic.text.accent};
 
-  font-size: 32px;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: ${({ theme }) =>
+    theme.typography.headline.base.fontSize};
+  font-weight: ${({ theme }) =>
+    theme.typography.headline.base.fontWeight};
+  line-height: ${({ theme }) =>
+    theme.typography.headline.base.lineHeight};
 
   @media (min-width: 768px) {
-    font-size: 40px;
+    font-size: ${({ theme }) =>
+      theme.typography.headline.lg.fontSize};
+    font-weight: ${({ theme }) =>
+      theme.typography.headline.lg.fontWeight};
+    line-height: ${({ theme }) =>
+      theme.typography.headline.lg.lineHeight};
   }
 `;
 
@@ -86,11 +94,20 @@ const HeroDescription = styled.p`
   color: ${({ theme }) =>
     theme.colors.semantic.text.body};
 
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: ${({ theme }) =>
+    theme.typography.text.base.fontSize};
+  font-weight: ${({ theme }) =>
+    theme.typography.text.base.fontWeight};
+  line-height: ${({ theme }) =>
+    theme.typography.text.base.lineHeight};
 
   @media (min-width: 768px) {
-    font-size: 18px;
+    font-size: ${({ theme }) =>
+      theme.typography.text.xl.fontSize};
+    font-weight: ${({ theme }) =>
+      theme.typography.text.xl.fontWeight};
+    line-height: ${({ theme }) =>
+      theme.typography.text.xl.lineHeight};
   }
 `;
 

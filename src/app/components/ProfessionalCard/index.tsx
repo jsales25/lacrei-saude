@@ -100,8 +100,9 @@ const ProfessionalSpecialty = styled.p`
   color: ${({ theme }) =>
     theme.colors.semantic.text.body};
 
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: ${({ theme }) => theme.typography.text.sm.fontSize};
+  font-weight: ${({ theme }) => theme.typography.text.sm.fontWeight};
+  line-height: ${({ theme }) => theme.typography.text.sm.lineHeight};
 `;
 
 const Registration = styled.p`

@@ -39,10 +39,7 @@ export default function SearchPageContent() {
 
   return (
     <ContentContainer>
-      <SearchHeader
-        searchTerm={searchTerm}
-        onSearchTermChange={setSearchTerm}
-      />
+      <SearchHeader />
 
       <SearchFilters
         searchTerm={searchTerm}

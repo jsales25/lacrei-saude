@@ -20,7 +20,7 @@ const BackToTopButton = styled.button`
     outline: 3px solid ${({ theme }) =>
       theme.colors.semantic.border.focusInfo};
     outline-offset: 3px;
-    border-radius: 4px;
+    border-radius: ${({ theme }) => theme.borderRadius.sm};
   }
 
   &:hover {

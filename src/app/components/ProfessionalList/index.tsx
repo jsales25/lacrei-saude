@@ -53,8 +53,9 @@ const EmptyDescription = styled.p`
 
   color: ${({ theme }) => theme.colors.semantic.text.body};
 
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: ${({ theme }) => theme.typography.text.base.fontSize};
+  font-weight: ${({ theme }) => theme.typography.text.base.fontWeight};
+  line-height: ${({ theme }) => theme.typography.text.base.lineHeight};
 `;
 
 export default function ProfessionalList({

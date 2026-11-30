@@ -36,7 +36,7 @@ describe("Header", () => {
 
     const helpLink = within(navigation).getByText("Ajuda").closest("a");
 
-    expect(aboutLink).toHaveAttribute("href", "#quem-somos");
+    expect(aboutLink).toHaveAttribute("href", "/quem-somos");
     expect(helpLink).toHaveAttribute("href", "#ajuda");
   });
 
