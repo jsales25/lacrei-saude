@@ -180,7 +180,7 @@ O build de produção foi validado com sucesso, incluindo compilação, verifica
 
 ## 🌐 Deploy — Vercel
 
-A aplicação será publicada na [Vercel](https://vercel.com/), com integração ao repositório GitHub.
+A aplicação será publicada na [Vercel](https://lacrei-saude-tawny.vercel.app), com integração ao repositório GitHub.
 
 ### Configuração inicial
 
