@@ -218,6 +218,62 @@ npm run start
 
 O build de produção foi validado com sucesso, incluindo compilação, verificação de TypeScript e geração das páginas estáticas.
 
+## Lighthouse
+
+As páginas foram avaliadas com o Lighthouse 13.5.0 em modo **Navigation**, dispositivo **Mobile**, nas categorias Performance, Acessibilidade, Boas práticas e SEO. As análises foram realizadas em 1 de dezembro de 2026 no ambiente publicado: https://lacrei-saude-tawny.vercel.app/.
+
+| Página | Performance | Acessibilidade | Boas práticas | SEO |
+|---|---:|---:|---:|---:|
+| [`/`](https://lacrei-saude-tawny.vercel.app/) | 91 | 100 | 100 | 100 |
+| [`/buscar`](https://lacrei-saude-tawny.vercel.app/buscar) | 99 | 96 | 100 | 100 |
+| [`/quem-somos`](https://lacrei-saude-tawny.vercel.app/quem-somos) | 100 | 100 | 100 | 100 |
+
+### Métricas de desempenho
+
+| Página | FCP | LCP | TBT | CLS | Speed Index |
+|---|---:|---:|---:|---:|---:|
+| `/` | 0.9 s | 3.1 s | 180 ms | 0 | 1.0 s |
+| `/buscar` | 0.9 s | 2.2 s | 40 ms | 0 | 0.9 s |
+| `/quem-somos` | 0.9 s | 1.3 s | 20 ms | 0 | 1.4 s |
+
+As três páginas atingiram os limites solicitados para Performance (80 ou mais) e Acessibilidade (90 ou mais). A auditoria de contraste de cores (`color-contrast`) foi aprovada nas páginas inicial e Quem somos, mas identificou uma ocorrência na página Buscar. A pontuação geral de acessibilidade dessa página foi 96; a ocorrência deve ser avaliada separadamente, sem interpretar a pontuação como aprovação de todos os critérios.
+
+Relatórios HTML completos: [`docs/evidence/lighthouse/`](docs/evidence/lighthouse/).
+
+### Como visualizar os relatórios
+
+Os relatórios completos do Lighthouse estão disponíveis em `docs/evidence/lighthouse/`.
+
+Para visualizá-los, abra o arquivo HTML desejado diretamente em um navegador (Google Chrome, por exemplo). Não é necessário instalar ferramentas adicionais.
+
+## Screen Reader Smoke Test
+
+Foi realizado um teste manual básico de acessibilidade utilizando o **Narrador do Windows 11**, com o Google Chrome, em 01/12/2026.
+
+### Páginas testadas
+
+| Página | Resultado |
+|---|---|
+| `/` — Página inicial | Navegação, links, regiões semânticas e conteúdo anunciados corretamente. |
+| `/buscar` — Busca de profissionais | Campos de busca, filtros, botões, links e informações dos profissionais anunciados corretamente. |
+| `/quem-somos` — Quem Somos | Conteúdo institucional, títulos, links e botões anunciados corretamente. |
+
+### Verificações realizadas
+
+- Identificação das regiões de navegação principal e rodapé.
+- Anúncio dos nomes e funções de links e botões.
+- Navegação pelos elementos interativos utilizando a tecla `Tab`.
+- Ativação de links utilizando a tecla `Enter`.
+- Leitura contínua do conteúdo das páginas.
+- Identificação dos campos de busca e filtros.
+- Leitura dos cards e informações dos profissionais.
+
+### Resultado
+
+O teste confirmou que o Narrador conseguiu interpretar e anunciar os principais conteúdos e elementos interativos das três páginas avaliadas.
+
+**Observação:** este procedimento corresponde a um teste manual básico (*smoke test*) com leitor de tela e não representa uma auditoria completa de conformidade com as diretrizes WCAG.
+
 ## 🌐 Deploy — Vercel
 
 A aplicação está publicada na [Vercel](https://lacrei-saude-tawny.vercel.app/), com integração ao repositório GitHub.
