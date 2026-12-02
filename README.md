@@ -18,7 +18,7 @@ O projeto apresenta uma interface institucional e uma experiência de busca de p
 - **Quem Somos:** página institucional com informações sobre a proposta da Lacrei Saúde.
 - **Navegação responsiva:** cabeçalhos e rodapés adaptados para diferentes tamanhos de tela.
 - **Componentes reutilizáveis:** elementos de interface desenvolvidos para manter consistência visual.
-- **Acessibilidade:** HTML semântico, navegação por teclado, indicadores de foco e cuidados com contraste e responsividade.
+- **Acessibilidade:** HTML semântico, navegação por teclado, indicadores de foco, identificação acessível de elementos interativos e atenção à legibilidade.
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -88,34 +88,89 @@ Essa abordagem permite demonstrar o comportamento da interface em cenários de s
 
 ```text
 lacrei-saude/
+├── docs/
+│   └── evidence/
+│       ├── lighthouse/
+│       │   ├── lacrei-saude-analise-pagina-inicial.html
+│       │   ├── lacrei-saude-analise-pagina-buscar.html
+│       │   └── lacrei-saude-analise-pagina-quem-somos.html
+│       └── tests/
+│           └── testes-automatizados.png
 ├── public/
-│   └── images/
+│   ├── images/
+│   │   ├── down-arrow-icon.png
+│   │   ├── estetoscopio-bandeira-desktop.png
+│   │   ├── estetoscopio-bandeira-mobile.png
+│   │   ├── help-icon.png
+│   │   ├── pessoa-arco-iris-rosto.png
+│   │   ├── quit-icon.png
+│   │   └── up-arrow-icon.png
+│   ├── file.svg
+│   ├── globe.svg
+│   ├── next.svg
+│   ├── vercel.svg
+│   └── window.svg
 ├── src/
 │   └── app/
 │       ├── components/
 │       │   ├── Button/
+│       │   │   ├── index.tsx
+│       │   │   └── Button.test.tsx
 │       │   ├── Footer/
+│       │   │   ├── index.tsx
+│       │   │   ├── Footer.test.tsx
+│       │   │   └── BackToTop/
+│       │   │       └── index.tsx
 │       │   ├── Header/
+│       │   │   ├── index.tsx
+│       │   │   └── Header.test.tsx
 │       │   ├── Hero/
+│       │   │   └── index.tsx
 │       │   ├── ProfessionalCard/
+│       │   │   └── index.tsx
 │       │   ├── ProfessionalList/
+│       │   │   ├── index.tsx
+│       │   │   └── ProfessionalList.test.tsx
 │       │   ├── SearchFilters/
+│       │   │   ├── index.tsx
+│       │   │   └── SearchFilters.test.tsx
 │       │   ├── SearchHeader/
+│       │   │   └── index.tsx
 │       │   └── SearchPageContent/
+│       │       ├── index.tsx
+│       │       └── SearchPageContent.test.tsx
 │       ├── data/
 │       │   ├── professionals.json
 │       │   └── professionals.ts
+│       ├── lib/
+│       │   └── registry.tsx
 │       ├── services/
 │       │   └── professionals.ts
-│       ├── quem-somos/
-│       ├── buscar/
 │       ├── styles/
+│       │   ├── GlobalStyle.ts
+│       │   ├── styled.d.ts
+│       │   └── theme.ts
+│       ├── buscar/
+│       │   └── page.tsx
+│       ├── quem-somos/
+│       │   └── page.tsx
+│       ├── favicon.ico
+│       ├── globals.css
 │       ├── layout.tsx
-│       └── page.tsx
-├── vitest.config.ts
-├── vitest.setup.ts
+│       ├── page.module.css
+│       ├── page.tsx
+│       └── providers.tsx
+├── AGENTS.md
+├── eslint.config.mjs
+├── next-env.d.ts
 ├── next.config.ts
-└── package.json
+├── package-lock.json
+├── package.json
+├── README.md
+├── tsconfig.json
+├── tsconfig.tsbuildinfo
+├── vitest.config.ts
+└── vitest.setup.ts
 ```
 
 ## 🚀 Como executar localmente
@@ -154,7 +209,9 @@ Acesse http://localhost:3000 no navegador.
 
 ## 🧪 Testes automatizados
 
-O projeto utiliza Vitest e React Testing Library para validar componentes e comportamentos da interface.
+O projeto utiliza **Vitest** e **React Testing Library** para validar componentes e comportamentos da interface.
+
+### Execução dos testes
 
 Execute todos os testes:
 
@@ -174,13 +231,31 @@ Para gerar o relatório de cobertura:
 npm run test:coverage
 ```
 
-A suíte de testes contempla **21 testes automatizados distribuídos em 6 arquivos de teste**, cobrindo:
+### Componentes e comportamentos testados
 
-- Componentes Button, Header e Footer.
+A suíte contempla **21 testes automatizados distribuídos em 6 arquivos de teste**, cobrindo:
+
+- Componentes `Button`, `Header` e `Footer`.
 - Filtros e listagem de profissionais.
 - Carregamento dos dados.
 - Aplicação dos filtros.
 - Tratamento de erros e recuperação após falhas.
+- Componente `SearchPageContent`.
+
+### Resultado da execução
+
+Os testes foram executados com o comando `npm run test:run`, apresentando os seguintes resultados:
+
+| Indicador | Resultado |
+|---|---:|
+| Arquivos de teste aprovados | 6 |
+| Testes aprovados | 21 |
+| Testes com falha | 0 |
+| Duração | 3,21 segundos |
+
+**Resultado:** todos os 21 testes foram executados com sucesso, sem falhas.
+
+**Evidência da execução:** [Visualizar testes-automatizados.png](docs/evidence/tests/testes-automatizados.png).
 
 ## 🔍 Qualidade e validação
 
