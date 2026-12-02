@@ -60,29 +60,31 @@ describe("Footer", () => {
     expect(securityNavigation).toBeInTheDocument();
   });
 
-  it("deve renderizar os links das redes sociais", () => {
-    renderFooter();
+  
+it("deve renderizar os links das redes sociais", () => {
+  renderFooter();
 
-    const socialNavigation = screen.getByRole("navigation", {
-      name: "Redes sociais",
-    });
-
-    expect(
-      within(socialNavigation).getByRole("link", { name: "Facebook" })
-    ).toHaveAttribute("href", "#facebook");
-
-    expect(
-      within(socialNavigation).getByRole("link", { name: "Instagram" })
-    ).toHaveAttribute("href", "#instagram");
-
-    expect(
-      within(socialNavigation).getByRole("link", { name: "LinkedIn" })
-    ).toHaveAttribute("href", "#linkedin");
-
-    expect(
-      within(socialNavigation).getByRole("link", { name: "E-mail" })
-    ).toHaveAttribute("href", "mailto:");
+  const socialNavigation = screen.getByRole("navigation", {
+    name: "Redes sociais",
   });
+
+  expect(
+    within(socialNavigation).getByRole("link", { name: "Facebook" })
+  ).toHaveAttribute("href", "https://www.facebook.com/lacrei.saude/");
+
+  expect(
+    within(socialNavigation).getByRole("link", { name: "Instagram" })
+  ).toHaveAttribute("href", "https://www.instagram.com/lacreisaude/");
+
+  expect(
+    within(socialNavigation).getByRole("link", { name: "LinkedIn" })
+  ).toHaveAttribute("href", "https://www.linkedin.com/company/lacreisaude/");
+
+  expect(
+    within(socialNavigation).getByRole("link", { name: "E-mail" })
+  ).toHaveAttribute("href", "mailto:contato@lacreisaude.com.br");
+});
+
 
   it("deve voltar ao topo da página ao clicar no botão", () => {
     const scrollToSpy = vi

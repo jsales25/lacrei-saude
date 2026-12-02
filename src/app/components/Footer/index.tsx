@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -7,16 +6,13 @@ import BackToTop from "./BackToTop";
 
 const FooterContainer = styled.footer`
   width: 100%;
-  padding: ${({ theme }) => theme.spacing.xl}
-    ${({ theme }) => theme.spacing.md};
+  padding: ${({ theme }) => theme.spacing.xl} ${({ theme }) => theme.spacing.md};
 
-  background-color: ${({ theme }) =>
-    theme.colors.semantic.background.default};
+  background-color: ${({ theme }) => theme.colors.semantic.background.default};
 
   color: ${({ theme }) => theme.colors.semantic.text.body};
 
-  border-top: 1px solid
-    ${({ theme }) => theme.colors.semantic.border.divider};
+  border-top: 1px solid ${({ theme }) => theme.colors.semantic.border.divider};
 `;
 
 const FooterContent = styled.div`
@@ -30,10 +26,10 @@ const FooterContent = styled.div`
   row-gap: ${({ theme }) => theme.spacing.xl};
 
   @media (min-width: 769px) {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: ${({ theme }) => theme.spacing.lg};
-  align-items: start;
-}
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: ${({ theme }) => theme.spacing.lg};
+    align-items: start;
+  }
 `;
 
 const BrandSection = styled.div`
@@ -56,13 +52,11 @@ const Logo = styled(Link)`
   line-height: 1.2;
 
   &:focus-visible {
-    outline: 3px solid
-      ${({ theme }) => theme.colors.semantic.border.focusInfo};
+    outline: 3px solid ${({ theme }) => theme.colors.semantic.border.focusInfo};
     outline-offset: 4px;
     border-radius: ${({ theme }) => theme.borderRadius.sm};
   }
 `;
-
 
 const FooterSection = styled.nav`
   display: flex;
@@ -82,7 +76,6 @@ const FooterSection = styled.nav`
     }
   }
 `;
-
 
 const SectionTitle = styled.h2`
   margin: 0;
@@ -109,8 +102,7 @@ const FooterLink = styled(Link)`
   }
 
   &:focus-visible {
-    outline: 3px solid
-      ${({ theme }) => theme.colors.semantic.border.focusInfo};
+    outline: 3px solid ${({ theme }) => theme.colors.semantic.border.focusInfo};
     outline-offset: 3px;
   }
 `;
@@ -145,8 +137,7 @@ const SocialLink = styled.a`
   }
 
   &:focus-visible {
-    outline: 3px solid
-      ${({ theme }) => theme.colors.semantic.border.focusInfo};
+    outline: 3px solid ${({ theme }) => theme.colors.semantic.border.focusInfo};
     outline-offset: 4px;
     border-radius: ${({ theme }) => theme.borderRadius.sm};
   }
@@ -163,8 +154,7 @@ const FooterBottom = styled.div`
   margin: ${({ theme }) => theme.spacing["2xl"]} auto 0;
   padding-top: ${({ theme }) => theme.spacing["2xl"]};
 
-  border-top: 1px solid
-    ${({ theme }) => theme.colors.semantic.border.divider};
+  border-top: 1px solid ${({ theme }) => theme.colors.semantic.border.divider};
 
   display: flex;
   flex-direction: column;
@@ -204,7 +194,9 @@ function SocialIcons() {
   return (
     <>
       <SocialLink
-        href="#facebook"
+        href="https://www.facebook.com/lacrei.saude/"
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Facebook"
         title="Facebook"
       >
@@ -214,7 +206,9 @@ function SocialIcons() {
       </SocialLink>
 
       <SocialLink
-        href="#instagram"
+        href="https://www.instagram.com/lacreisaude/"
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Instagram"
         title="Instagram"
       >
@@ -232,7 +226,9 @@ function SocialIcons() {
       </SocialLink>
 
       <SocialLink
-        href="#linkedin"
+        href="https://www.linkedin.com/company/lacreisaude/"
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="LinkedIn"
         title="LinkedIn"
       >
@@ -242,7 +238,7 @@ function SocialIcons() {
       </SocialLink>
 
       <SocialLink
-        href="mailto:"
+        href="mailto:contato@lacreisaude.com.br"
         aria-label="E-mail"
         title="E-mail"
       >
@@ -316,18 +312,18 @@ export default function Footer() {
 
       <FooterBottom>
         <Notice>
-          A Lacrei Saúde não oferece tratamento médico emergencial.
-          Em caso de emergência procure o hospital mais próximo.
+          A Lacrei Saúde não oferece tratamento médico emergencial. Em caso de
+          emergência procure o hospital mais próximo.
         </Notice>
 
         <Notice>
-          Em caso de auxílio psicológico, ligue para 188 (CVV) ou acesse o
-          site https://cvv.org.br
+          Em caso de auxílio psicológico, ligue para 188 (CVV) ou acesse o site
+          https://cvv.org.br
         </Notice>
 
         <Copyright>
-          Copyright © {new Date().getFullYear()} Lacrei Saúde. Todos os
-          direitos reservados. CNPJ: 51.265.351/0001-65
+          Copyright © {new Date().getFullYear()} Lacrei Saúde. Todos os direitos
+          reservados. CNPJ: 51.265.351/0001-65
         </Copyright>
 
         <FooterActions>
