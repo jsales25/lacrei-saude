@@ -8,7 +8,6 @@ import SearchFilters from "../SearchFilters";
 import ProfessionalList from "../ProfessionalList";
 import type { Professional } from "../../data/professionals";
 import { getProfessionals } from "../../services/professionals";
-import SearchHeader from "../SearchHeader";
 
 const ContentContainer = styled.div`
   width: 100%;
@@ -120,7 +119,6 @@ export default function SearchPageContent() {
 
   return (
     <ContentContainer>
-      <SearchHeader />
 
       <SearchFilters
         searchTerm={searchTerm}
